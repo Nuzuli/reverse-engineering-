@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reverse-engineering"
+version = "0.4.0"
+description = "Python CLI and library for basic file inspection: SHA-256 hash, file size, and header bytes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zainal Nuzuli" }]
+keywords = ["reverse-engineering", "file-analysis", "sha256", "cli", "forensics"]
+
+[project.urls]
+Homepage = "https://github.com/Nuzuli/reverse-engineering-"
+Repository = "https://github.com/Nuzuli/reverse-engineering-"
+
+[project.scripts]
+reverse-engineering = "src.analyzer:main"
+
+[tool.setuptools]
+packages = ["src"]
+
+# Tool settings for linting and type checking
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["W292"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_ignores = true
