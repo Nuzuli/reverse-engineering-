@@ -25,12 +25,13 @@ class TestAnalyzeFile(unittest.TestCase):
 
         self.assertEqual(
             set(result.keys()),
-            {"name", "size_bytes", "sha256", "header_hex"},
+            {"name", "size_bytes", "sha256", "header_hex", "file_type"},
         )
         self.assertEqual(result["name"], "sample.bin")
         self.assertEqual(result["size_bytes"], 5)
         self.assertEqual(result["sha256"], hashlib.sha256(b"hello").hexdigest())
         self.assertEqual(result["header_hex"], "68 65 6c 6c 6f")
+        self.assertEqual(result["file_type"], "unknown")
 
     def test_accepts_string_path(self):
         path = self._make_file(b"abc")
