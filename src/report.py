@@ -27,6 +27,8 @@ def format_report(result: Mapping[str, Any]) -> str:
         f"SHA-256   : {result['sha256']}",
         f"Header    : {header}",
     ]
+    if result.get("file_type"):
+        lines.append(f"File type : {result['file_type']}")
     return "\n".join(lines)
 
 
@@ -36,4 +38,5 @@ def format_json(result: Mapping[str, Any]) -> str:
     Raises ValueError when the result is missing required keys.
     """
     _require_keys(result)
-    return json.dumps({key: result[key] for key in REQUIRED_KEYS}, indent=2)
+    keys = REQUIRED_KEYS + (("file_type",) if result.get("file_type") else ())
+    return json.dumps({key: result[key] for key in keys}, indent=2)
