@@ -1,4 +1,4 @@
-"""Basic file inspection: SHA-256 hash, file size, and header bytes."""
+"""Basic file inspection: hash, size, header bytes, and magic-byte type."""
 
 import hashlib
 import logging
@@ -8,14 +8,16 @@ from typing import Any, Optional, Sequence
 
 from src.exceptions import AnalysisError
 from src.logging_config import configure_logging
+from src.magic import detect_file_type
 from src.report import format_json, format_report
 
-__all__ = ["AnalysisError", "analyze_file", "main"]
+__all__ = ["AnalysisError", "analyze_file", "detect_file_type", "main"]
 
 logger = logging.getLogger(__name__)
 
 CHUNK_SIZE = 65536
 HEADER_SIZE = 16
+MAGIC_SIZE = 512
 USAGE = "Usage: python -m src.analyzer <file> [--json]"
 
 
@@ -55,7 +57,7 @@ def analyze_file(file_path: str | Path) -> dict[str, Any]:
                 if not chunk:
                     break
                 if size == 0:
-                    header = chunk[:HEADER_SIZE]
+                    header = chunk[:MAGIC_SIZE]
                 size += len(chunk)
                 digest.update(chunk)
     except OSError as exc:
@@ -65,7 +67,8 @@ def analyze_file(file_path: str | Path) -> dict[str, Any]:
         "name": path.name,
         "size_bytes": size,
         "sha256": digest.hexdigest(),
-        "header_hex": " ".join(f"{byte:02x}" for byte in header),
+        "header_hex": " ".join(f"{byte:02x}" for byte in header[:HEADER_SIZE]),
+        "file_type": detect_file_type(header),
     }
     logger.info("analyze_done name=%s size_bytes=%s", path.name, size)
     return result
