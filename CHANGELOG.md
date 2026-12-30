@@ -1,3 +1,9 @@
+## [0.5.0] - 2026-12-30
+
+### Added
+
+- Magic-byte file type detection (`src/magic.py`, `detect_file_type`): PNG, JPEG, GIF, BMP, ICO, WebP, PDF, ZIP, GZIP, BZIP2, XZ, 7-Zip, RAR, TAR, ELF, PE, Mach-O, SQLite, MP3, WAV, OGG, and MP4. `analyze_file()` now returns `file_type`, shown in text and JSON reports.
+
 ## [v0.4.0] — 2026-11-05
 
 ### Ditambahkan
