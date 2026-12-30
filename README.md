@@ -19,6 +19,7 @@ This is a standard library only command-line tool for file inspection, not infra
 - Calculate a file's SHA-256 hash.
 - Report file size and filename.
 - Display the first 16 bytes of a file as hexadecimal.
+- Detect the file type from its magic bytes (PNG, JPEG, PDF, ZIP, ELF, and more).
 - Plain text or JSON output.
 - Provide a reusable analysis report template.
 - Automated tests, linting, type checking, and a dependency audit in GitHub Actions.
@@ -80,6 +81,7 @@ File name : sample.bin
 Size      : 5 bytes
 SHA-256   : 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
 Header    : 68 65 6c 6c 6f
+File type : unknown
 ```
 
 An empty file is reported as `(empty file)`.
@@ -90,7 +92,7 @@ As a Python module:
 
 `from src.analyzer import analyze_file`
 
-`analyze_file("path/to/sample.bin")` returns a dictionary with the keys `name`, `size_bytes`, `sha256`, and `header_hex`. Use `src.report.format_report` or `src.report.format_json` to render it.
+`analyze_file("path/to/sample.bin")` returns a dictionary with the keys `name`, `size_bytes`, `sha256`, `header_hex`, and `file_type` (magic-byte detection, also available as `detect_file_type`). Use `src.report.format_report` or `src.report.format_json` to render it.
 
 ## Logging
 
