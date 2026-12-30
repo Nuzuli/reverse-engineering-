@@ -45,7 +45,7 @@ class TestJsonErrors(unittest.TestCase):
         sample.write_bytes(b"hello")
         result = run_cli(str(sample), "--json")
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(list(json.loads(result.stdout)), list(REQUIRED_KEYS))
+        self.assertEqual(list(json.loads(result.stdout)), list(REQUIRED_KEYS) + ["file_type"])
 
 
 if __name__ == "__main__":
